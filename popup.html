@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code & Media Downloader</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <!-- QR Code Section -->
+        <div class="section">
+            <h2>QR Code</h2>
+            <p class="subtitle">Scan to open this page on mobile</p>
+            <div id="qrcode" class="qr-container"></div>
+            <button id="downloadQR" class="btn btn-primary">Download QR Code</button>
+            <p id="urlDisplay" class="url-display"></p>
+        </div>
+
+        <!-- Media Section -->
+        <div class="section">
+            <h2>Media Files</h2>
+            <div class="media-controls">
+                <button id="detectMedia" class="btn btn-secondary">Detect Media</button>
+                <button id="downloadAll" class="btn btn-success" disabled>Download All</button>
+            </div>
+
+            <div id="loadingSpinner" class="spinner hidden"></div>
+
+            <div id="mediaList" class="media-list hidden">
+                <div class="media-tabs">
+                    <button class="tab-btn active" data-tab="images">
+                        Images <span id="imageCount" class="count">0</span>
+                    </button>
+                    <button class="tab-btn" data-tab="videos">
+                        Videos <span id="videoCount" class="count">0</span>
+                    </button>
+                </div>
+
+                <div id="imagesTab" class="tab-content active">
+                    <div id="imagesList" class="items-list"></div>
+                </div>
+
+                <div id="videosTab" class="tab-content">
+                    <div id="videosList" class="items-list"></div>
+                </div>
+            </div>
+
+            <div id="emptyState" class="empty-state">
+                <p>Click "Detect Media" to find images and videos on this page</p>
+            </div>
+
+            <div id="errorMessage" class="error-message hidden"></div>
+            <div id="successMessage" class="success-message hidden"></div>
+        </div>
+    </div>
+
+    <script src="qrcode.min.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
